@@ -1,0 +1,57 @@
+<!--
+  notes/list.html — Shows all notes for the current user.
+
+  This is the main notes page (the "R" in CRUD — Read).
+-->
+{% extends 'base.html' %}
+
+{% block title %}My Notes — Notes App{% endblock %}
+
+{% block content %}
+
+<!-- Page header with title and "New Note" button side by side -->
+<div class="page-header">
+    <div>
+        <h1>My Notes 📝</h1>
+        <p class="subtitle">All your notes in one place.</p>
+    </div>
+    <a href="{% url 'create_note' %}" class="btn btn-success">+ New Note</a>
+</div>
+
+<!-- Check if the user has any notes -->
+{% if notes %}
+
+    <!-- Loop through each note and display a card -->
+    {% for note in notes %}
+    <div class="note-card">
+
+        <!-- Note title -->
+        <h3>{{ note.title }}</h3>
+
+        <!-- Note content (show only first 150 characters with "..." if too long) -->
+        <p>{{ note.body|truncatechars:150 }}</p>
+
+        <!-- When the note was created -->
+        <p class="note-date">📅 Created: {{ note.created_at|date:"d M Y, H:i" }}</p>
+
+        <!-- Action buttons: Edit and Delete -->
+        <div class="actions">
+            <a href="{% url 'edit_note' note.id %}" class="btn btn-primary btn-sm">✏️ Edit</a>
+            <a href="{% url 'delete_note' note.id %}" class="btn btn-danger btn-sm">🗑️ Delete</a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+
+    <!-- Show this if the user has no notes yet -->
+    <div class="empty-state">
+        <div class="icon">🗒️</div>
+        <p>You don't have any notes yet.</p>
+        <a href="{% url 'create_note' %}" class="btn btn-success">Create Your First Note</a>
+    </div>
+
+{% endif %}
+
+{% endblock %}

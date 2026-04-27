@@ -1,0 +1,43 @@
+<!--
+  notes/edit.html — Form to edit an existing note.
+
+  This is the "U" in CRUD — Update.
+
+  It looks just like the create form, but the fields
+  are pre-filled with the note's current data.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Edit Note — Notes App{% endblock %}
+
+{% block content %}
+
+<!-- Show the title of the note being edited -->
+<h2>Edit Note ✏️</h2>
+<p class="subtitle">Editing: <strong>{{ note.title }}</strong></p>
+
+<!-- Edit form — works the same as create form -->
+<form method="POST" action="">
+
+    {% csrf_token %}
+
+    <!-- Fields are pre-filled because the view passes instance=note to the form -->
+    {% for field in form %}
+    <div class="form-group">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.errors %}
+            {{ field.errors }}
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- Action buttons -->
+    <div style="display:flex; gap:12px; margin-top:10px;">
+        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        <a href="{% url 'list_notes' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}

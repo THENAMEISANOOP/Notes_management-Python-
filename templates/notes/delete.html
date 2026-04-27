@@ -1,0 +1,39 @@
+<!--
+  notes/delete.html — Delete confirmation page.
+
+  This is the "D" in CRUD — Delete.
+
+  We ask the user "Are you sure?" before actually deleting.
+  The actual deletion only happens when they click the confirm button (POST request).
+-->
+{% extends 'base.html' %}
+
+{% block title %}Delete Note — Notes App{% endblock %}
+
+{% block content %}
+
+<h2>Delete Note 🗑️</h2>
+
+<!-- Warning box to make the action clear -->
+<div class="warning-box">
+    ⚠️ You are about to permanently delete the note:
+    <strong>"{{ note.title }}"</strong>.
+    This action cannot be undone.
+</div>
+
+<!-- Confirmation form — submits a POST request to delete -->
+<form method="POST" action="">
+
+    {% csrf_token %}
+
+    <div style="display:flex; gap:12px;">
+        <!-- Confirm delete button -->
+        <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+
+        <!-- Cancel — go back to the notes list without deleting -->
+        <a href="{% url 'list_notes' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}

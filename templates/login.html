@@ -1,0 +1,43 @@
+<!--
+  login.html — The login page.
+
+  {% extends 'base.html' %} means this template
+  "inherits" all the layout from base.html.
+  We only need to define the content that's unique to this page.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Login — Notes App{% endblock %}
+
+{% block content %}
+
+<h2>Welcome Back 👋</h2>
+<p class="subtitle">Login to access your notes.</p>
+
+<!-- Login Form -->
+<!-- action="" means submit to the same URL -->
+<form method="POST" action="">
+
+    <!-- {% csrf_token %} is a Django security feature.
+         It prevents cross-site request forgery attacks.
+         Always include it in forms! -->
+    {% csrf_token %}
+
+    <!-- Django renders form fields automatically with {{ form.as_p }}
+         Each field is wrapped in a <p> tag. -->
+    {{ form.as_p }}
+
+    <!-- Submit button -->
+    <button type="submit" class="btn btn-primary">Login</button>
+
+</form>
+
+<hr />
+
+<!-- Link to the signup page for new users -->
+<p style="font-size:14px; color:#666;">
+    Don't have an account?
+    <a href="{% url 'signup' %}">Create one here</a>
+</p>
+
+{% endblock %}

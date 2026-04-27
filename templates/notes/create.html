@@ -1,0 +1,46 @@
+<!--
+  notes/create.html — Form to create a new note.
+
+  This is the "C" in CRUD — Create.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Create Note — Notes App{% endblock %}
+
+{% block content %}
+
+<h2>Create a New Note ✍️</h2>
+<p class="subtitle">Fill in the details below.</p>
+
+<!-- Note creation form -->
+<!-- method="POST" sends the data to the server -->
+<form method="POST" action="">
+
+    <!-- Always include this Django security token in forms -->
+    {% csrf_token %}
+
+    <!-- Render each form field individually for more control -->
+    {% for field in form %}
+    <div class="form-group">
+        <!-- Field label (e.g., "Note Title") -->
+        {{ field.label_tag }}
+
+        <!-- The input/textarea itself -->
+        {{ field }}
+
+        <!-- Show any validation errors below the field -->
+        {% if field.errors %}
+            {{ field.errors }}
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- Action buttons -->
+    <div style="display:flex; gap:12px; margin-top:10px;">
+        <button type="submit" class="btn btn-success">💾 Save Note</button>
+        <a href="{% url 'list_notes' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+<!--
+  dashboard.html — The user's personal dashboard.
+
+  Shown after a successful login.
+  Extends base.html to keep the shared layout.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — Notes App{% endblock %}
+
+{% block content %}
+
+<!-- Welcome message — {{ username }} is passed from the view -->
+<h1>Hello, {{ username }}! 👋</h1>
+<p class="subtitle">This is your personal dashboard.</p>
+
+<hr />
+
+<!-- Quick action cards -->
+<div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px;">
+
+    <!-- Card 1: Go to notes -->
+    <div class="note-card" style="flex: 1; min-width: 200px;">
+        <h3>📝 My Notes</h3>
+        <p>View, create, edit, and delete all your notes in one place.</p>
+        <a href="{% url 'list_notes' %}" class="btn btn-primary">Go to Notes</a>
+    </div>
+
+    <!-- Card 2: Create a new note quickly -->
+    <div class="note-card" style="flex: 1; min-width: 200px;">
+        <h3>➕ New Note</h3>
+        <p>Have something to write down? Create a new note right away.</p>
+        <a href="{% url 'create_note' %}" class="btn btn-success">Create Note</a>
+    </div>
+
+</div>
+
+{% endblock %}
