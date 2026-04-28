@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width: 600px; margin: auto; padding: 20px;">
+
+    <h2>Your Profile</h2>
+
+    <!-- PROFILE IMAGE -->
+    <div style="margin-bottom: 20px;">
+        {% if profile.image %}
+            <img src="{{ profile.image.url }}" width="120" height="120"
+                 style="border-radius: 50%; object-fit: cover;">
+        {% else %}
+            <p>No profile image uploaded</p>
+        {% endif %}
+    </div>
+
+    <!-- BIO -->
+    <p><strong>Bio:</strong> {{ profile.bio }}</p>
+
+    <hr>
+
+    <!-- UPDATE FORM -->
+    <h2>Update Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- USER INFO -->
+        <h4>User Info</h4>
+        {{ u_form.as_p }}
+
+        <!-- PROFILE INFO -->
+        <h4>Profile Info</h4>
+        {{ p_form.as_p }}
+
+        <button type="submit"
+                style="padding: 8px 16px; margin-top: 10px; cursor: pointer;">
+            Save Changes
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}
