@@ -14,6 +14,6 @@ urlpatterns = [
 
     path('logout/', user_logout, name='logout'),
 
-    path('dashboard/', dashboard, name='dashboard'),
+    
     path('profile/', profile, name='profile'),
 ]

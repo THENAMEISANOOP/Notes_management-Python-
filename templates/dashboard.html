@@ -1,5 +1,44 @@
 {% extends 'base.html' %}
 
 {% block content %}
+
 <h2>Dashboard</h2>
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Search notes">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<a href="{% url 'note_create' %}">+ Create Note</a>
+
+<hr>
+
+{% for note in notes %}
+    <div style="margin-bottom: 15px;">
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.content }}</p>
+
+        <a href="{% url 'note_update' note.id %}">Edit</a>
+        <a href="{% url 'note_delete' note.id %}">Delete</a>
+    </div>
+{% empty %}
+    <p>No notes found</p>
+{% endfor %}
+
+<hr>
+
+<div>
+    {% if notes.has_previous %}
+        <a href="?page={{ notes.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span>Page {{ notes.number }} of {{ notes.paginator.num_pages }}</span>
+
+    {% if notes.has_next %}
+        <a href="?page={{ notes.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+
 {% endblock %}
